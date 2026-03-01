@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Science Experiments Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Interactive Science Experiments</h1>
+    <nav>
+      <a href="content.html">Explore Experiments</a>
+    </nav>
+  </header>
+  <main>
+    <section class="experiment-card">
+      <h2>Physics: Projectile Motion</h2>
+      <p>Simulate motion under gravity.</p>
+    </section>
+    <section class="experiment-card">
+      <h2>Chemistry: Acid-Base Titration</h2>
+      <p>Visualize pH changes in real time.</p>
+    </section>
+    <section class="experiment-card">
+      <h2>Biology: Cell Division</h2>
+      <p>Step through mitosis and meiosis.</p>
+    </section>
+  </main>
+</body>
+</html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Lab Simulation - Projectile Motion</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .controls { margin-bottom: 20px; }
+    label { display: block; margin: 5px 0; }
+    canvas { border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <h1>Projectile Motion Simulation</h1>
+  <div class="controls">
+    <label>
+      Angle (degrees): 
+      <input type="range" id="angle" min="10" max="80" value="45">
+      <span id="angleVal">45</span>
+    </label>
+    <label>
+      Velocity (m/s): 
+      <input type="range" id="velocity" min="10" max="50" value="25">
+      <span id="velocityVal">25</span>
+    </label>
+    <button onclick="simulate()">Run Simulation</button>
+  </div>
+  <canvas id="canvas" width="600" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    document.getElementById('angle').addEventListener('input', e => {
+      document.getElementById('angleVal').textContent = e.target.value;
+    });
+    document.getElementById('velocity').addEventListener('input', e => {
+      document.getElementById('velocityVal').textContent = e.target.value;
+    });
+
+    function calculateProjectile(angle, velocity, time) {
+      const g = 9.81; // gravity
+      const rad = angle * (Math.PI / 180);
+      const x = velocity * Math.cos(rad) * time;
+      const y = velocity * Math.sin(rad) * time - 0.5 * g * time * time;
+      return { x, y };
+    }
+
+    function simulate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const angle = parseFloat(document.getElementById('angle').value);
+      const velocity = parseFloat(document.getElementById('velocity').value);
+
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height);
+
+      for (let t = 0; t < 10; t += 0.1) {
+        const { x, y } = calculateProjectile(angle, velocity, t);
+        if (y < 0) break; // stop when projectile hits ground
+        ctx.lineTo(x * 10, canvas.height - y * 10);
+      }
+
+      ctx.strokeStyle = 'blue';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  </script>
+</body>
+</html>
